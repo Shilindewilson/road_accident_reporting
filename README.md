@@ -1,17 +1,47 @@
-# road_accident_reporting
+Road Accident Reporting App
 
-Road Accident Reporting Mobile Application
+A mobile application built with Flutter and Firebase designed to enable users to quickly report road accidents, share real-time GPS locations, and view incident maps.
 
-## Getting Started
+Key Features
 
-This project is a starting point for a Flutter application.
+* User Authentication: Secure user registration and login powered by Firebase Authentication.
+* Interactive Map Integration: Real-time map display using Flutter Map to pinpoint accident scenes.
+* Live Location Tracking: Automatic GPS coordinate detection via Geolocator.
+* Accident Reporting Form: Structured form to submit accident details, severity, and location data.
 
-A few resources to get you started if this is your first Flutter project:
+Tech Stack
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+* Frontend: Flutter (Dart)
+* Backend & Auth: Firebase Core & Firebase Authentication
+* Maps & Location: Flutter Map, LatLong2, Geolocator
+* Local Storage: Shared Preferences
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Group Members & Contributions
+
+
+Member Name	GitHub Username	Assigned Role / Contribution
+Shilinde Wilson
+	@Shilindewilson	Project Architecture, Firebase Setup, Map Integration & Core Reporting Form
+[Jina la Member 2]
+	@username2	UI/UX Improvements & Form Validation
+[Jina la Member 3]
+	@username3	Testing, Debugging & Documentation
+[Jina la Member 4]
+	@username4	Additional Screens & Styling
+
+
+
+How to Run Locally
+
+1. Clone this repository:bash
+git clone https://github.com/Shilindewilson/road_accident_reporting.git
+
+2. Navigate to the project directory:bash
+cd road_accident_reporting
+
+3. Install dependencies:bash
+flutter pub get
+
+4. Add your google-services.json file inside android/app/.
+5. Run the application:bash
+flutter run
