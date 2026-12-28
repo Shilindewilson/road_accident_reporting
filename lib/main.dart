@@ -8,6 +8,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -1438,64 +1439,210 @@ class _ReportsPageState extends State<ReportsPage> {
   );
 }
 
+
+
 // SAFETY PAGE
 class SafetyPage extends StatelessWidget {
   const SafetyPage({super.key});
 
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFFF5F7FA),
-    appBar: AppBar(title: const Text('Road Safety Tips')),
-    body: ListView(
-      padding: const EdgeInsets.all(16),
-      children: const [
-        SafetyCard(
-          Icons.speed,
-          'Observe Speed Limits',
-          'Always follow the recommended speed limits.',
-        ),
-        SafetyCard(
-          Icons.security,
-          'Wear Your Seatbelt',
-          'Always wear a seatbelt while driving.',
-        ),
-        SafetyCard(
-          Icons.phone_disabled,
-          'Avoid Phone Use',
-          'Do not use your phone while driving.',
-        ),
-        SafetyCard(
-          Icons.visibility,
-          'Stay Alert',
-          'Pay attention to the road and other road users.',
-        ),
-        SafetyCard(
-          Icons.local_drink,
-          'Avoid Alcohol',
-          'Never drive under the influence of alcohol.',
-        ),
-      ],
-    ),
-  );
-}
-
-class SafetyCard extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String description;
-
-  const SafetyCard(this.icon, this.title, this.description, {super.key});
+  static const List<Map<String, dynamic>> tips = [
+    {
+      'title': 'Observe Speed Limits',
+      'description':
+      'Always obey speed limits, slow down in high-risk areas and maintain a safe distance from other vehicles.',
+      'icon': Icons.speed,
+      'videoId': '92qF_SmIC58',
+    },
+    {
+      'title': 'Wear Your Seatbelt',
+      'description':
+      'Always wear your seatbelt and ensure that all passengers are properly secured before travelling.',
+      'icon': Icons.health_and_safety,
+      'videoId': 'h60zfujnHsI',
+    },
+    {
+      'title': 'Wear a Safety Helmet',
+      'description':
+      'Always wear a properly fitted and approved helmet when riding a motorcycle.',
+      'icon': Icons.sports_motorsports,
+      'videoId': 'kmj6bSOq66Y',
+    },
+    {
+      'title': 'Avoid Phone Use While Driving',
+      'description':
+      'Do not text, call or use your phone while driving. Keep your attention on the road.',
+      'icon': Icons.phone_disabled,
+      'videoId': '0sny1gj_bsI',
+    },
+    {
+      'title': 'Use Pedestrian Crossings',
+      'description':
+      'Use designated pedestrian crossings. Stop, look both ways and cross when it is safe.',
+      'icon': Icons.directions_walk,
+      'videoId': 'WEYMQ_V0SYQ',
+    },
+  ];
 
   @override
-  Widget build(BuildContext context) => Card(
-    margin: const EdgeInsets.only(bottom: 15),
-    child: ListTile(
-      leading: Icon(icon, color: Colors.blue, size: 30),
-      title: Text(
-        title,
-        style: const TextStyle(fontWeight: FontWeight.bold),
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF5F7FA),
+      appBar: AppBar(
+        title: const Text('Road Safety Tips'),
       ),
-      subtitle: Text(description),
-    ),
-  );
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          const Text(
+            'Stay Safe on the Road',
+            style: TextStyle(
+              fontSize: 23,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Learn important road safety practices through these tips and educational videos.',
+            style: TextStyle(
+              color: Colors.black54,
+              fontSize: 14,
+            ),
+          ),
+          const SizedBox(height: 20),
+
+          ...tips.asMap().entries.map((entry) {
+            final index = entry.key;
+            final tip = entry.value;
+
+            return Card(
+              margin: const EdgeInsets.only(bottom: 16),
+              elevation: 2,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        CircleAvatar(
+                          backgroundColor: Colors.blue.shade50,
+                          child: Icon(
+                            tip['icon'] as IconData,
+                            color: Colors.blue,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            '${index + 1}. ${tip['title']}',
+                            style: const TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      tip['description'] as String,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: Colors.black54,
+                        height: 1.5,
+                      ),
+                    ),
+                    const SizedBox(height: 15),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton.icon(
+                        icon: const Icon(Icons.play_circle_fill),
+                        label: const Text('WATCH VIDEO'),
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => SafetyVideoPage(
+                                title: tip['title'] as String,
+                                videoId: tip['videoId'] as String,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }),
+        ],
+      ),
+    );
+  }
 }
+
+
+class SafetyVideoPage extends StatefulWidget {
+  final String title;
+  final String videoId;
+
+  const SafetyVideoPage({
+    super.key,
+    required this.title,
+    required this.videoId,
+  });
+
+  @override
+  State<SafetyVideoPage> createState() => _SafetyVideoPageState();
+}
+
+class _SafetyVideoPageState extends State<SafetyVideoPage> {
+  late YoutubePlayerController controller;
+
+  @override
+  void initState() {
+    super.initState();
+
+    controller = YoutubePlayerController.fromVideoId(
+      videoId: widget.videoId,
+      autoPlay: false,
+    );
+  }
+
+  @override
+  void dispose() {
+    controller.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(widget.title),
+      ),
+      body: Column(
+        children: [
+          YoutubePlayer(
+            controller: controller,
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(
+              widget.title,
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
